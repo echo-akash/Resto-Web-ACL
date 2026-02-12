@@ -1,0 +1,183 @@
+<html>
+
+<head>
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+  <link rel="stylesheet" as="style" onload="this.rel='stylesheet'"
+    href="https://fonts.googleapis.com/css2?display=swap&amp;family=Inter%3Awght%40400%3B500%3B700%3B900&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900" />
+  <title>Pathao Food</title>
+  <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+</head>
+
+<body>
+  <div class="relative flex size-full min-h-screen flex-col bg-white overflow-x-hidden"
+    style='font-family: Inter, "Noto Sans", sans-serif;'>
+    <div class="layout-container flex h-full grow flex-col">
+
+      <!-- Header -->
+      <header
+        class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#f0f2f5] px-10 py-3">
+        <div class="flex items-center gap-4 text-[#111418]">
+          <img src="https://food.pathao.com/_ipx/_/assets/images/pathao_food_logo.webp" alt="Pathao Food Logo"
+            width="100">
+          <h2 class="text-[#111418] text-lg font-bold leading-tight tracking-[-0.015em]">Pathao Resto</h2>
+        </div>
+        <div class="flex flex-1 justify-end gap-8">
+          <div class="flex items-center gap-9">
+            <a class="text-[#111418] text-sm font-medium leading-normal" href="#">Dashboard</a>
+            <a class="text-[#111418] text-sm font-medium leading-normal" href="#">Orders</a>
+            <a class="text-[#111418] text-sm font-medium leading-normal" href="#">Menu</a>
+            <a class="text-[#111418] text-sm font-medium leading-normal" href="#">Promotions</a>
+            <a class="text-[#111418] text-sm font-medium leading-normal" href="#">Reports</a>
+          </div>
+          <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10"
+            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBB0cqcK2ZQOp5lPBkUhK7E9wkdNOP-LpelR8Wh56cFSENy-Hj4oct65LTmdpBMmNIdPHMfHytUzpJkKyORNl229AKOeQIhK6ixQEbIGiHugduaN7AQpeInmClAOG6wtMoNTxnp7fjupwHQVB18YzoHVBOvOu1Lz9jsRmP52dEwmRVEV5L36A0-5wPxP2M0_JjSCaPRP3CAAJ6mIZDO4YKec0r8bsa1jUfdgJWCT8wjJswu8UT8cmHX2hbpz6Xv0HfJplrpubRHBJg4");'>
+          </div>
+        </div>
+      </header>
+
+      <div class="gap-1 px-6 flex flex-1 justify-center py-5">
+        <!-- Sidebar -->
+        <div class="layout-content-container flex flex-col w-80">
+          <div class="flex h-full min-h-[700px] flex-col justify-between bg-white p-4">
+            <div class="flex flex-col gap-4">
+              <div class="flex flex-col gap-2">
+                <a href="./UserList.html">
+                  <p class="px-3 py-2 text-[#111418] text-sm font-medium">User List</p>
+                </a>
+                <a href="./AddUser.html">
+                  <p class="px-3 py-2 text-[#111418] text-sm font-medium">Add User</p>
+                </a>
+                <a href="./role.html">
+                  <p class="px-3 py-2 text-[#111418] text-sm font-medium">Role List</p>
+                </a>
+                <a href="./addrole.html">
+                  <p class="px-3 py-2 text-[#111418] text-sm font-medium">Add New Role</p>
+                </a>
+                <a href="./accessmanage.html">
+                  <p class="px-3 py-2 rounded-lg bg-[#f0f2f5] text-[#111418] text-sm font-medium">Access History</p>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="layout-content-container flex flex-col max-w-[960px] flex-1">
+          <div class="flex flex-wrap justify-between gap-3 p-4">
+            <p class="text-[#111418] text-[32px] font-bold leading-tight min-w-72">Access History</p>
+          </div>
+
+          <h2 class="text-[#111418] text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">Activity Log
+          </h2>
+
+          <!-- Filter Section -->
+          <div class="flex gap-3 p-3 flex-wrap pr-4 items-center">
+
+            <!-- Operation Type -->
+            <div>
+              <label class="text-[#111418] text-sm font-medium">Operation Type</label>
+              <select id="operationType"
+                class="block w-52 h-9 mt-1 rounded-lg border border-[#dbe0e6] text-sm px-3 focus:ring-0 focus:outline-none">
+                <option selected disabled>Select Operation</option>
+                <option>Menu Management</option>
+                <option>Order Management</option>
+                <option>Business Hours</option>
+                <option>Special Holidays</option>
+                <option>User & Role Management</option>
+                <option>Promotions</option>
+              </select>
+            </div>
+
+            <!-- Action Type -->
+            <div>
+              <label class="text-[#111418] text-sm font-medium">Action Type</label>
+              <select id="actionType"
+                class="block w-52 h-9 mt-1 rounded-lg border border-[#dbe0e6] text-sm px-3 focus:ring-0 focus:outline-none">
+                <option selected disabled>Select Action</option>
+                <option data-group="Menu Management">Add New Item</option>
+                <option data-group="Menu Management">Edit Item Name</option>
+                <option data-group="Menu Management">Update Item Price</option>
+                <option data-group="Menu Management">Toggle Item Visibility</option>
+                <option data-group="Order Management">Accept Order</option>
+                <option data-group="Order Management">Reject Order</option>
+                <option data-group="Order Management">Update Status to Delivered</option>
+                <option data-group="Business Hours">Update Schedule</option>
+                <option data-group="Special Holidays">Add Holiday</option>
+                <option data-group="User & Role Management">Add User</option>
+                <option data-group="User & Role Management">Edit Role Permissions</option>
+                <option data-group="Promotions">Add Promotion</option>
+                <option data-group="Promotions">Update Promotion Discount</option>
+              </select>
+            </div>
+
+            <!-- Restaurant -->
+            <div>
+              <label class="text-[#111418] text-sm font-medium">Restaurant</label>
+              <select
+                class="block w-52 h-9 mt-1 rounded-lg border border-[#dbe0e6] text-sm px-3 focus:ring-0 focus:outline-none">
+                <option selected disabled>Select Restaurant</option>
+                <option>Kacchi Bhai - Dhanmondi</option>
+                <option>Kacchi Bhai - Banani</option>
+                <option>Pizza Guy - Gulshan</option>
+                <option>Burger Express - Uttara</option>
+              </select>
+            </div>
+            <!-- Date Range -->
+            <div>
+              <label class="text-[#111418] text-sm font-medium">Date Range</label>
+              <input type="date"
+                class="block w-40 h-9 mt-1 rounded-lg border border-[#dbe0e6] text-sm px-3 focus:ring-0 focus:outline-none">
+            </div>
+
+            <!-- Search -->
+            <div>
+              <label class="text-[#111418] text-sm font-medium">Search</label>
+              <input placeholder="Keyword (e.g., burger)"
+                class="block w-56 h-9 mt-1 rounded-lg border border-[#dbe0e6] text-sm px-3 focus:ring-0 focus:outline-none" />
+            </div>
+          </div>
+
+          <!-- Table -->
+          <div class="px-4 py-3">
+            <div class="flex overflow-hidden rounded-lg border border-[#dbe0e6] bg-white">
+              <table class="flex-1">
+                <thead>
+                  <tr class="bg-white">
+                    <th class="px-4 py-3 text-left text-[#111418] text-sm font-medium">Date & Time</th>
+                    <th class="px-4 py-3 text-left text-[#111418] text-sm font-medium">User & Role</th>
+                    <th class="px-4 py-3 text-left text-[#111418] text-sm font-medium">Operation Type</th>
+                    <th class="px-4 py-3 text-left text-[#111418] text-sm font-medium">Action Type</th>
+                    <th class="px-4 py-3 text-left text-[#111418] text-sm font-medium">Changes Made</th>
+                    <th class="px-4 py-3 text-left text-[#111418] text-sm font-medium">Restaurant / Branch</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-t border-t-[#dbe0e6]">
+                    <td class="px-4 py-2 text-[#60758a] text-sm">2025-01-15 10:30 AM</td>
+                    <td class="px-4 py-2 text-[#60758a] text-sm">Emily Carter (Admin)</td>
+                    <td class="px-4 py-2 text-[#60758a] text-sm">Menu Management</td>
+                    <td class="px-4 py-2 text-[#60758a] text-sm">Add New Item</td>
+                    <td class="px-4 py-2 text-[#60758a] text-sm">Added “Spicy Chicken Burger” to Main Menu</td>
+                    <td class="px-4 py-2 text-[#60758a] text-sm">Kacchi Bhai - Dhanmondi</td>
+                  </tr>
+                  <tr class="border-t border-t-[#dbe0e6]">
+                    <td class="px-4 py-2 text-[#60758a] text-sm">2025-01-15 11:15 AM</td>
+                    <td class="px-4 py-2 text-[#60758a] text-sm">David Lee (Manager)</td>
+                    <td class="px-4 py-2 text-[#60758a] text-sm">Order Management</td>
+                    <td class="px-4 py-2 text-[#60758a] text-sm">Update Status to Delivered</td>
+                    <td class="px-4 py-2 text-[#60758a] text-sm">Order #12345 changed from “Prepared” → “Delivered”</td>
+                    <td class="px-4 py-2 text-[#60758a] text-sm">Burger Express - Uttara</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>
